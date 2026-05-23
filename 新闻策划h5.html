@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes, viewport-fit=cover">
+    <title>新闻H5：塑料危机 · 深度报道</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: #e0f2e9;
+            font-family: system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 16px;
+        }
+
+        .phone {
+            max-width: 400px;
+            width: 100%;
+            background: white;
+            border-radius: 48px;
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.25);
+            overflow: hidden;
+            position: relative;
+        }
+
+        .screen {
+            display: none;
+            padding: 28px 22px 40px;
+            animation: fadeIn 0.4s ease;
+        }
+
+        .screen.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateX(20px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+
+        .breaking {
+            background: #c62828;
+            color: white;
+            display: inline-block;
+            padding: 5px 14px;
+            border-radius: 40px;
+            font-size: 11px;
+            font-weight: bold;
+            letter-spacing: 1px;
+            margin-bottom: 20px;
+        }
+
+        h1 {
+            font-size: 28px;
+            font-weight: 800;
+            line-height: 1.3;
+            margin-bottom: 12px;
+            color: #1b5e20;
+        }
+
+        h2 {
+            font-size: 20px;
+            font-weight: 700;
+            margin: 20px 0 12px;
+            color: #2e7d32;
+            border-left: 5px solid #4caf50;
+            padding-left: 12px;
+        }
+
+        .date {
+            color: #6b7280;
+            font-size: 12px;
+            margin-bottom: 20px;
+            border-left: 3px solid #4caf50;
+            padding-left: 10px;
+        }
+
+        .stats {
+            background: #e8f5e9;
+            border-radius: 24px;
+            padding: 18px;
+            margin: 20px 0;
+            text-align: center;
+        }
+
+        .big-number {
+            font-size: 44px;
+            font-weight: 900;
+            color: #c62828;
+        }
+
+        .quote {
+            font-style: italic;
+            background: #fff8e1;
+            padding: 16px;
+            border-radius: 20px;
+            margin: 20px 0;
+            border-left: 5px solid #ffb300;
+            font-size: 15px;
+        }
+
+        .fact-card {
+            background: #f3f4f6;
+            border-radius: 20px;
+            padding: 16px;
+            margin: 16px 0;
+            display: flex;
+            gap: 14px;
+            align-items: center;
+        }
+
+        .fact-emoji {
+            font-size: 40px;
+        }
+
+        .fact-text {
+            flex: 1;
+            font-size: 14px;
+            line-height: 1.4;
+        }
+
+        .fact-text strong {
+            font-size: 18px;
+            color: #2e7d32;
+        }
+
+        button {
+            background: #2e7d32;
+            border: none;
+            width: 100%;
+            padding: 14px;
+            border-radius: 60px;
+            color: white;
+            font-weight: bold;
+            font-size: 16px;
+            margin-top: 20px;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        button:active {
+            transform: scale(0.97);
+            background: #1b5e20;
+        }
+
+        .btn-outline {
+            background: white;
+            border: 2px solid #2e7d32;
+            color: #2e7d32;
+            margin-top: 12px;
+        }
+
+        .footer {
+            font-size: 10px;
+            text-align: center;
+            color: #9ca3af;
+            margin-top: 32px;
+            padding-top: 16px;
+            border-top: 1px solid #e5e7eb;
+        }
+
+        .nav-dots {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            margin: 16px 0 12px;
+            padding-bottom: 10px;
+        }
+
+        .dot {
+            width: 8px;
+            height: 8px;
+            background: #cbd5e1;
+            border-radius: 10px;
+            transition: 0.2s;
+        }
+
+        .dot.active-dot {
+            background: #2e7d32;
+            width: 24px;
+        }
+
+        .image-placeholder {
+            background: #dcedc8;
+            border-radius: 24px;
+            height: 160px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 16px 0;
+            font-size: 13px;
+            color: #558b2f;
+            background-image: url('/Users/ng.shquin/Downloads/nguy-co-tu-nhua_913b0.jpg');
+            background-size: cover;
+            background-position: center;
+            border-radius: 24px;
+        }
+
+        .img-caption {
+            font-size: 11px;
+            color: #6b7280;
+            text-align: center;
+            margin-top: 6px;
+        }
+
+        .solution-item {
+            background: #e0f2fe;
+            border-radius: 20px;
+            padding: 14px;
+            margin: 12px 0;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+    </style>
+</head>
+<body>
+<div class="phone">
+    <!-- TRANG 1: MỞ ĐẦU -->
+    <div id="screen1" class="screen active">
+        <div class="breaking">📢 特别报道 · 环境危机</div>
+        <h1>🌊 塑料垃圾<br>正在杀死海洋</h1>
+        <div class="date">2026年5月23日 · 深度调查</div>
+        <div class="image-placeholder" style="background-image: url('https://cdc.ninhbinh.gov.vn/upload/100765/20250515/nguy-co-tu-nhua_913b0.jpg');"></div>
+        <div class="stats">
+            <div class="big-number">1100万吨</div>
+            <div>塑料垃圾每年流入海洋</div>
+            <div style="font-size:12px; margin-top:8px;">相当于每分钟倒进1辆垃圾车</div>
+        </div>
+        <p style="line-height:1.5">到2050年，海洋中的塑料总重量将超过所有鱼类。这不是科幻，这是正在发生的灾难。</p>
+        <button id="next1">➡️ 继续阅读</button>
+        <div class="footer">来源：联合国环境署(UNEP) 2026</div>
+    </div>
+
+    <!-- TRANG 2: SỰ THẬT SỐC 1 -->
+    <div id="screen2" class="screen">
+        <div class="breaking">🔬 科学数据</div>
+        <h2>🐟 你每周吃下一张信用卡</h2>
+        <div class="image-placeholder" style="background-image: url('https://ktmt.vnmediacdn.com/images/2022/03/10/5-1646877500-4534-1-v7nzx1jmo5jxqczbeyn9g-1.jpg');"></div>
+        <div class="fact-card">
+            <div class="fact-emoji">🔬</div>
+            <div class="fact-text"><strong>微塑料无处不在</strong><br>矿泉水、海盐、甚至空气里都有微塑料颗粒</div>
+        </div>
+        <div class="fact-card">
+            <div class="fact-emoji">💳</div>
+            <div class="fact-text"><strong>平均每人每周摄入5克塑料</strong><br>相当于一张信用卡的重量</div>
+        </div>
+        <div class="quote">"人类每年吃下超过5万个微塑料颗粒，这些颗粒可能进入血液和器官。" — 世界自然基金会</div>
+        <button id="next2">➡️ 继续</button>
+        <button id="back1" class="btn-outline">◀ 返回首页</button>
+    </div>
+
+    <!-- TRANG 3: SỰ THẬT SỐC 2 -->
+    <div id="screen3" class="screen">
+        <div class="breaking">🐋 生物灾难</div>
+        <h2>700个物种正在受苦</h2>
+        <div class="image-placeholder" style="background-image: url('https://hatinh.gov.vn/Files/topics/17262788773980.png');"></div>
+        <div class="fact-card">
+            <div class="fact-emoji">🐢</div>
+            <div class="fact-text"><strong>海龟</strong><br>52%的海龟吃过塑料，因为它们误以为是水母</div>
+        </div>
+        <div class="fact-card">
+            <div class="fact-emoji">🐋</div>
+            <div class="fact-text"><strong>鲸鱼</strong><br>搁浅鲸鱼的胃里发现数十公斤塑料</div>
+        </div>
+        <div class="fact-card">
+            <div class="fact-emoji">🐧</div>
+            <div class="fact-text"><strong>海鸟</strong><br>90%的海鸟体内有塑料残留</div>
+        </div>
+        <button id="next3">➡️ 谁是罪魁祸首</button>
+        <button id="back2" class="btn-outline">◀ 上一页</button>
+    </div>
+
+    <!-- TRANG 4: NGUYÊN NHÂN -->
+    <div id="screen4" class="screen">
+        <div class="breaking">🏭 追根溯源</div>
+        <h2>一次性塑料 = 头号杀手</h2>
+        <div class="image-placeholder" style="background-image: url('https://www.thiennhien.net/wp-content/uploads/2019/03/270319_racnhua.jpg');"></div>
+        <div class="stats" style="background:#ffebee;">
+            <div class="big-number" style="color:#c62828;">50%</div>
+            <div>的塑料只用过一次就被扔掉</div>
+        </div>
+        <div class="fact-card">
+            <div class="fact-emoji">🥤</div>
+            <div class="fact-text">全球每分钟卖出<b>100万个塑料瓶</b></div>
+        </div>
+        <div class="fact-card">
+            <div class="fact-emoji">🛍️</div>
+            <div class="fact-text">每个塑料袋平均使用时间<b>仅12分钟</b>，但降解需要<b>500年</b></div>
+        </div>
+        <button id="next4">➡️ 我们能做什么</button>
+        <button id="back3" class="btn-outline">◀ 上一页</button>
+    </div>
+
+    <!-- TRANG 5: GIẢI PHÁP -->
+    <div id="screen5" class="screen">
+        <div class="breaking">🌱 行动起来</div>
+        <h2>✨ 改变从这5件事开始</h2>
+        <div class="image-placeholder" style="background-image: url('https://www.quanlynhanuoc.vn/wp-content/uploads/2021/01/a-noi.png');"></div>
+        <div class="solution-item">
+            <span style="font-size:28px;">🛍️</span>
+            <span><strong>自带购物袋</strong> — 拒绝塑料袋</span>
+        </div>
+        <div class="solution-item">
+            <span style="font-size:28px;">🥤</span>
+            <span><strong>使用不锈钢吸管/水杯</strong> — 告别一次性塑料</span>
+        </div>
+        <div class="solution-item">
+            <span style="font-size:28px;">🗑️</span>
+            <span><strong>正确垃圾分类</strong> — 让塑料进入回收系统</span>
+        </div>
+        <div class="solution-item">
+            <span style="font-size:28px;">🚫</span>
+            <span><strong>拒绝过度包装</strong> — 选择无塑料包装的产品</span>
+        </div>
+        <div class="solution-item">
+            <span style="font-size:28px;">📢</span>
+            <span><strong>分享这篇文章</strong> — 让更多人知道真相</span>
+        </div>
+        <button id="next5">➡️ 看完请承诺</button>
+        <button id="back4" class="btn-outline">◀ 上一页</button>
+    </div>
+
+    <!-- TRANG 6: KẾT THÚC + CAM KẾT -->
+    <div id="screen6" class="screen">
+        <div class="breaking">💚 一起承诺</div>
+        <h2>🌏 你愿意做那个改变的人吗？</h2>
+        <div class="image-placeholder" style="background-image: url('https://image.luatvietnam.vn/uploaded/twebp/images/original/2023/03/07/bao-ve-moi-truong-la-viec-lam-can-thiet-cua-moi-con-nguoi_0703113745.jpg');"></div>
+        <div class="quote" style="background:#e8f5e9;">
+            “每一个大改变都始于一个小行动。<br>
+            今天少用一个塑料袋，明天海洋就少一份伤害。”
+        </div>
+        <button id="shareBtn">📢 分享 · 让更多人看到</button>
+        <button id="restartBtn" class="btn-outline">🔄 从头阅读</button>
+        <div class="footer">🌊 新闻策划 · 深度报道 · 垃圾战2026</div>
+    </div>
+
+    <!-- DẤU CHẤM ĐIỀU HƯỚNG -->
+    <div class="nav-dots">
+        <div class="dot" id="dot1"></div>
+        <div class="dot" id="dot2"></div>
+        <div class="dot" id="dot3"></div>
+        <div class="dot" id="dot4"></div>
+        <div class="dot" id="dot5"></div>
+        <div class="dot" id="dot6"></div>
+    </div>
+</div>
+
+<script>
+    const screens = {
+        1: document.getElementById('screen1'),
+        2: document.getElementById('screen2'),
+        3: document.getElementById('screen3'),
+        4: document.getElementById('screen4'),
+        5: document.getElementById('screen5'),
+        6: document.getElementById('screen6')
+    };
+    const dots = [1,2,3,4,5,6].map(i => document.getElementById(`dot${i}`));
+
+    function showScreen(n) {
+        for(let i=1; i<=6; i++) screens[i].classList.remove('active');
+        screens[n].classList.add('active');
+        for(let i=0; i<dots.length; i++) {
+            if(i+1 === n) dots[i].classList.add('active-dot');
+            else dots[i].classList.remove('active-dot');
+        }
+    }
+
+    // Nút chuyển trang
+    document.getElementById('next1').onclick = () => showScreen(2);
+    document.getElementById('next2').onclick = () => showScreen(3);
+    document.getElementById('next3').onclick = () => showScreen(4);
+    document.getElementById('next4').onclick = () => showScreen(5);
+    document.getElementById('next5').onclick = () => showScreen(6);
+    
+    document.getElementById('back1').onclick = () => showScreen(1);
+    document.getElementById('back2').onclick = () => showScreen(2);
+    document.getElementById('back3').onclick = () => showScreen(3);
+    document.getElementById('back4').onclick = () => showScreen(4);
+    document.getElementById('restartBtn').onclick = () => showScreen(1);
+
+    // Chia sẻ
+    document.getElementById('shareBtn').onclick = () => {
+        navigator.clipboard.writeText(window.location.href).then(() => {
+            alert('✅ 链接已复制！分享给朋友，一起减塑 🌱');
+        });
+    };
+
+    showScreen(1);
+</script>
+</body>
+</html>
